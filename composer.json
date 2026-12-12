@@ -1,7 +1,7 @@
 {
-    "name": "symfony/skeleton",
+    "name": "loicpiller/green-goodies",
     "type": "project",
-    "description": "A minimal Symfony project recommended to create bare bones applications",
+    "description": "GreenGoodies, an online shop for organic and ethical products, with a JSON API",
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
