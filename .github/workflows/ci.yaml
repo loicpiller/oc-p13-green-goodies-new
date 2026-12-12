@@ -86,15 +86,13 @@ jobs:
         uses: super-linter/super-linter/slim@v9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VALIDATE_CHECKOV: false
-          VALIDATE_TRIVY: false
-          VALIDATE_BIOME_FORMAT: false
-          VALIDATE_BIOME_LINT: false
-          VALIDATE_PYTHON_BLACK: false
-          # Covered by `composer qa` with the project's own rulesets.
-          # Every enabled PHP linter makes Super-linter run `composer install`,
-          # which fails there (no ext-xml), so all of them must stay disabled.
-          VALIDATE_PHP_BUILTIN: false
-          VALIDATE_PHP_PHPCS: false
-          VALIDATE_PHP_PHPSTAN: false
-          VALIDATE_PHP_PSALM: false
+          # Allow list: Super-linter does not accept mixing true and false.
+          # PHP is covered by `composer qa` (and any enabled PHP linter makes
+          # Super-linter run a `composer install` that fails: no ext-xml).
+          VALIDATE_YAML: true
+          VALIDATE_JSON: true
+          VALIDATE_DOCKERFILE_HADOLINT: true
+          VALIDATE_GITHUB_ACTIONS: true
+          VALIDATE_GITHUB_ACTIONS_ZIZMOR: true
+          VALIDATE_BASH: true
+          VALIDATE_GITLEAKS: true
