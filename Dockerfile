@@ -112,9 +112,7 @@ RUN <<-EOF
 	composer dump-autoload --classmap-authoritative --no-dev
 	composer dump-env prod
 	composer run-script --no-dev post-install-cmd
-	if [ -f importmap.php ]; then
-		php bin/console asset-map:compile
-	fi
+	php bin/console asset-map:compile
 	chmod +x bin/console
 	chmod -R g=u var
 	sync
