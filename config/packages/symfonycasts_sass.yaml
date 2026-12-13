@@ -1,0 +1,8 @@
+symfonycasts_sass:
+    sass_options:
+        style: compressed
+
+when@prod:
+    symfonycasts_sass:
+        sass_options:
+            source_map: false

@@ -8,15 +8,21 @@
         "php": ">=8.5",
         "ext-ctype": "*",
         "ext-iconv": "*",
+        "ext-intl": "*",
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.8",
+        "symfony/asset": "8.2.*",
+        "symfony/asset-mapper": "8.2.*",
         "symfony/console": "8.2.*",
         "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2",
         "symfony/framework-bundle": "8.2.*",
         "symfony/runtime": "8.2.*",
-        "symfony/yaml": "8.2.*"
+        "symfony/translation": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/yaml": "8.2.*",
+        "symfonycasts/sass-bundle": "^0.10.0"
     },
     "require-dev": {
         "dama/doctrine-test-bundle": "^8.8",
