@@ -16,6 +16,7 @@ Développement : `phpstan/phpstan` (+ `phpstan-symfony`, `phpstan-doctrine`), `s
 ## Front
 
 - SCSS maison compilé par `sass-bundle` via AssetMapper, CSS minifié (`style: compressed`). Responsive.
+- Convention **BEM** pour les classes CSS : `block__element--modifier`.
 - Aucun JavaScript : menu mobile en CSS pur, validation uniquement par Symfony.
 - Images en WebP, à leur taille d'affichage (×1).
 - Polices Inter et Playfair Display hébergées localement.
