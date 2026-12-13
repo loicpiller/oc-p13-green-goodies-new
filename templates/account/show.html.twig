@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block main_modifier %} main--sand{% endblock %}
+
+{% block body %}
+    <div class="page">
+        <h1 class="page__title">Mon compte</h1>
+        <div class="page__stack">
+            <section class="panel" aria-labelledby="orders-title">
+                <h2 class="panel__title" id="orders-title">Mes commandes</h2>
+                {% if orders is empty %}
+                    <p class="panel__text">Vous n’avez pas encore passé de commande.</p>
+                {% else %}
+                    <div class="data-table">
+                        <table class="data-table__table" aria-labelledby="orders-title">
+                            <thead>
+                                <tr>
+                                    <th class="data-table__heading" scope="col">N°</th>
+                                    <th class="data-table__heading" scope="col">Date</th>
+                                    <th class="data-table__heading data-table__heading--end" scope="col">Prix</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                    <tr class="data-table__row">
+                                        <td class="data-table__cell">{{ order.number }}</td>
+                                        <td class="data-table__cell data-table__cell--date"><time datetime="{{ order.validatedAt|date('Y-m-d') }}">{{ order.validatedAt|date('d/m/Y') }}</time></td>
+                                        <td class="data-table__cell data-table__cell--end">{{ order.totalCents|price }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </section>
+
+            <section class="panel" aria-labelledby="api-title">
+                <h2 class="panel__title" id="api-title">Mon accès API</h2>
+                <form method="post" action="{{ path('account_api_toggle') }}">
+                    <button class="button" type="submit">{{ api_access_enabled ? 'Désactiver mon accès API' : 'Activer mon accès API' }}</button>
+                </form>
+            </section>
+
+            <div class="panel">
+                <a class="button" href="{{ path('account_delete') }}">Supprimer mon compte</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

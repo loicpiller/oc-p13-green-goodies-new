@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon panier{% endblock %}
+
+{% block main_modifier %} main--sand{% endblock %}
+
+{% block body %}
+    <div class="page">
+        <h1 class="page__title">Mon panier</h1>
+        {% if lines is empty %}
+            <div class="panel">
+                <p class="panel__text">Votre panier est vide.</p>
+                <a class="button" href="{{ path('app_home') }}#produits">Découvrir nos produits</a>
+            </div>
+        {% else %}
+            <div class="cart">
+                <form class="cart__clear" method="post" action="{{ path('cart_clear') }}">
+                    <button class="button button--text" type="submit">x Vider le panier</button>
+                </form>
+                <ul class="cart__lines">
+                    {% for line in lines %}
+                        <li class="cart-line">
+                            <img class="cart-line__image" src="{{ asset('images/products/' ~ line.product.picture ~ '.webp') }}" alt="" width="480" height="474" loading="lazy">
+                            <div class="cart-line__body">
+                                <h2 class="cart-line__name">{{ line.product.name }}</h2>
+                                <p class="cart-line__detail">Quantité : {{ line.quantity }}</p>
+                                <p class="cart-line__detail">Prix unitaire : {{ line.product.priceCents|price }}</p>
+                                <p class="cart-line__total">{{ (line.product.priceCents * line.quantity)|price }}</p>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div class="cart__summary">
+                    <p class="cart__total">Total panier : <span class="cart__total-amount">{{ total_cents|price }}</span></p>
+                    <p class="cart__shipping">Frais de livraison : Offert</p>
+                </div>
+                <form class="cart__validate" method="post" action="{{ path('cart_validate') }}">
+                    <button class="button" type="submit">Valider la commande</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

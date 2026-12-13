@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Supprimer mon compte{% endblock %}
+
+{% block main_modifier %} main--sand{% endblock %}
+
+{% block body %}
+    <div class="page">
+        <h1 class="page__title">Supprimer mon compte</h1>
+        <div class="panel">
+            <p class="panel__text">La suppression de votre compte est définitive : toutes vos commandes seront également supprimées.</p>
+            <div class="panel__actions">
+                <form method="post" action="{{ path('account_delete') }}">
+                    <button class="button" type="submit">Supprimer définitivement mon compte</button>
+                </form>
+                <a class="button button--outline" href="{{ path('account_show') }}">Annuler</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

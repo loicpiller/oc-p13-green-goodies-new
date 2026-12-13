@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <section class="hero">
+        <div class="hero__inner">
+            <div class="hero__content">
+                <h1 class="hero__title">Bienvenue</h1>
+                <p class="hero__text">Découvrez notre univers de produits durables et éthiques pour une consommation responsable</p>
+                <p class="hero__text">Retrouvez des articles d’hygiène &amp; beauté, des accessoires &amp; boissons et du prêt à porter</p>
+            </div>
+            <div class="hero__media">
+                <img class="hero__image" src="{{ asset('images/hero.webp') }}" alt="" width="731" height="751" fetchpriority="high">
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog" id="produits" aria-labelledby="catalog-title">
+        <h2 class="catalog__title" id="catalog-title">Nos produits</h2>
+        <ul class="catalog__grid">
+            {% for product in products %}
+                <li>{{ include('partials/_product_card.html.twig') }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="feature feature--beige" aria-labelledby="conviction-title">
+        <div class="feature__inner">
+            <div class="feature__content">
+                <h2 class="feature__title" id="conviction-title">Notre conviction</h2>
+                <p class="feature__text">Chez GreenGoodies, nous croyons en un monde où le commerce peut être synonyme de bien-être pour la planète et ses habitants. Notre mission est de vous proposer une sélection rigoureuse de produits qui allient qualité, durabilité et éthique.</p>
+            </div>
+            <div class="feature__media">
+                <img class="feature__image" src="{{ asset('images/branch.webp') }}" alt="" width="487" height="646" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <section class="feature feature--sage feature--reversed" aria-labelledby="values-title">
+        <div class="feature__inner">
+            <div class="feature__content">
+                <h2 class="feature__title" id="values-title">Nos valeurs</h2>
+                <ul class="feature__text">
+                    <li>Durabilité : Nous sélectionnons soigneusement des produits qui respectent l’environnement et favorisent la durabilité.</li>
+                    <li>Éthique : Nous nous engageons à travailler avec des partenaires et des fournisseurs qui partagent nos valeurs éthiques.</li>
+                    <li>Écologie : Nous encourageons des pratiques respectueuses de l’écosystème et privilégions les matériaux écologiques.</li>
+                </ul>
+            </div>
+            <div class="feature__media">
+                <img class="feature__image" src="{{ asset('images/bag.webp') }}" alt="" width="487" height="646" loading="lazy">
+            </div>
+        </div>
+    </section>
+{% endblock %}
