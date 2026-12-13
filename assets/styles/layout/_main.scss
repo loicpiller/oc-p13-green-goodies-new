@@ -1,0 +1,9 @@
+@use '../abstracts' as *;
+
+.main {
+    flex: 1;
+
+    &--sand {
+        background-color: $color-sand;
+    }
+}

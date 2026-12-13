@@ -1,0 +1,24 @@
+@use '../abstracts' as *;
+
+.page {
+    width: 100%;
+    max-width: calc($narrow-max-width + 2 * $gutter);
+    margin-inline: auto;
+    padding: $space-7 $gutter $space-9;
+
+    @include from($breakpoint-md) {
+        padding-block: $space-10 $space-10 + $space-7;
+    }
+
+    &__title {
+        margin-bottom: $space-6;
+        font-size: $font-size-xl;
+        text-align: center;
+    }
+
+    &__stack {
+        display: flex;
+        flex-direction: column;
+        gap: $space-4;
+    }
+}

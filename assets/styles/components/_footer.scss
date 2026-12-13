@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+.footer {
+    background-color: $color-white;
+    border-bottom: $border-width solid $color-line;
+
+    &__text {
+        @include container;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: $bar-height;
+        padding-inline: $gutter;
+
+        @include from($breakpoint-md) {
+            justify-content: flex-end;
+        }
+
+        @include from($breakpoint-xl) {
+            padding-inline: $gutter-wide;
+        }
+    }
+}

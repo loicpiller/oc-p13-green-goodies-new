@@ -1,0 +1,51 @@
+@use '../abstracts' as *;
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: $control-max-width;
+    min-height: $button-height;
+    padding-inline: $space-4;
+    font-size: $font-size-sm;
+    text-align: center;
+    color: $color-white;
+    background-color: $color-button;
+    border: $border-width solid $color-button;
+    border-radius: 0;
+    @include transition(color, background-color, border-color);
+
+    &:hover {
+        font-weight: $font-weight-medium;
+        background-color: $color-black;
+        border-color: $color-black;
+    }
+
+    &--outline {
+        color: $color-text;
+        background-color: transparent;
+
+        &:hover {
+            color: $color-white;
+        }
+    }
+
+    &--text {
+        display: inline;
+        width: auto;
+        min-height: 0;
+        padding: 0;
+        color: $color-muted;
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        background-color: transparent;
+        border: 0;
+        @include transition(text-decoration-color);
+
+        &:hover {
+            text-decoration-color: currentcolor;
+            background-color: transparent;
+        }
+    }
+}

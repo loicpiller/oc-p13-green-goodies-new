@@ -1,0 +1,52 @@
+@use '../abstracts' as *;
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: $color-cream;
+
+    &__image {
+        width: 100%;
+        aspect-ratio: $ratio-product-image;
+        object-fit: cover;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $space-2;
+        padding: $space-7 $space-7 $space-5;
+        text-align: center;
+    }
+
+    &__name {
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: $color-black;
+    }
+
+    &__description {
+        color: $color-muted;
+    }
+
+    &__price {
+        margin-top: $space-3;
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: $button-height;
+        margin-top: auto;
+        color: $color-black;
+        @include transition(color, background-color);
+
+        &:hover {
+            color: $color-cream;
+            background-color: $color-text;
+        }
+    }
+}

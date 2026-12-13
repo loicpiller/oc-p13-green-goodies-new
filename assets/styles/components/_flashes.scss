@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+.flashes {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    padding: $space-4 $gutter 0;
+
+    @include from($breakpoint-xl) {
+        padding-inline: $gutter-wide;
+    }
+
+    &__item {
+        padding: $space-3 $space-4;
+        border-left: $border-width-thick solid currentcolor;
+
+        &--success {
+            color: $color-green;
+            background-color: $color-sage;
+        }
+
+        &--error {
+            color: $color-error;
+            background-color: $color-error-background;
+        }
+    }
+}

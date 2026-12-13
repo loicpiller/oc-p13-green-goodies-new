@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+.catalog {
+    @include container;
+
+    &__title {
+        padding: $space-6 $gutter;
+        font-size: $font-size-sm;
+        text-transform: uppercase;
+
+        @include from($breakpoint-xl) {
+            padding-inline: $gutter-wide;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        @include from($breakpoint-sm) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include from($breakpoint-lg) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+}

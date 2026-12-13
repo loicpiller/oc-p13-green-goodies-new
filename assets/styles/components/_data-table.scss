@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+$-date-column-width: rem(168);
+$-row-height: rem(48);
+
+// The block wraps the table so that a narrow screen scrolls it instead of the page.
+.data-table {
+    overflow-x: auto;
+
+    &__table {
+        width: 100%;
+    }
+
+    &__heading {
+        padding-bottom: $space-3;
+        font-weight: $font-weight-regular;
+        text-align: start;
+        color: $color-muted;
+
+        &--end {
+            text-align: end;
+        }
+    }
+
+    &__cell {
+        height: $-row-height;
+        padding-inline-end: $space-4;
+        font-weight: $font-weight-medium;
+        white-space: nowrap;
+        border-bottom: $border-width solid $color-border;
+
+        &--date {
+            @include from($breakpoint-sm) {
+                width: $-date-column-width;
+            }
+        }
+
+        &--end {
+            padding-inline-end: 0;
+            text-align: end;
+        }
+    }
+
+    &__row:last-child &__cell {
+        border-bottom: 0;
+    }
+}
