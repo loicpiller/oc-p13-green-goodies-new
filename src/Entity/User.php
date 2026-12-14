@@ -77,7 +77,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function setEmail(string $email): static
     {
-        $this->email = $email;
+        // Emails are stored in lowercase so that uniqueness and login ignore the case.
+        $this->email = mb_strtolower($email);
 
         return $this;
     }
