@@ -15,7 +15,7 @@
             <p class="product__price">{{ product.priceCents|price }}</p>
             <h2 class="product__label">Description</h2>
             <div class="product__description">
-                {% for paragraph in product.description|split("\n\n") %}
+                {% for paragraph in product.fullDescription|split("\n\n") %}
                     <p>{{ paragraph }}</p>
                 {% endfor %}
             </div>
