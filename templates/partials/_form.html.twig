@@ -33,3 +33,20 @@
         {% endif %}
     </div>
 {% endmacro %}
+
+{% macro form_field(field, label, type = 'text', options = {}) %}
+    {% do field.setRendered %}
+    {{ _self.field(field.vars.full_name, label, type, options|merge({
+        id: field.vars.id,
+        error: (field.vars.errors|first).message ?? null,
+    })|merge(field.vars.value is empty ? {} : {value: field.vars.value})) }}
+{% endmacro %}
+
+{% macro form_checkbox(field, label) %}
+    {% do field.setRendered %}
+    {{ _self.checkbox(field.vars.full_name, label, {
+        id: field.vars.id,
+        checked: field.vars.checked,
+        error: (field.vars.errors|first).message ?? null,
+    }) }}
+{% endmacro %}
