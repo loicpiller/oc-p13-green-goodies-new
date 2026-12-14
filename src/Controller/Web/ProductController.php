@@ -21,15 +21,13 @@ final class ProductController extends AbstractController
         if ($request->isMethod('POST')) {
             $this->addFlash('success', 'Votre panier a été mis à jour.');
 
-            return $this->redirectToRoute('product_show', ['id' => $product->getId(), 'connected' => 1]);
+            return $this->redirectToRoute('product_show', ['id' => $product->getId()]);
         }
 
         return $this->render('product/show.html.twig', [
             'product' => $product,
             // Temporary: replaced by the cart of the security user.
             'cart_quantity' => SampleData::cartQuantity((int) $product->getId()),
-            // Temporary: replaced by the security user.
-            'connected' => $request->query->getBoolean('connected'),
         ]);
     }
 }

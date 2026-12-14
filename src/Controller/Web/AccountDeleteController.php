@@ -21,9 +21,6 @@ final class AccountDeleteController extends AbstractController
             return $this->redirectToRoute('app_home');
         }
 
-        return $this->render('account/delete.html.twig', [
-            // Temporary: replaced by the security user.
-            'connected' => true,
-        ]);
+        return $this->render('account/delete.html.twig');
     }
 }
