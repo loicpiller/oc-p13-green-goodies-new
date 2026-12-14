@@ -21,6 +21,13 @@ Développement : `phpstan/phpstan` (+ `phpstan-symfony`, `phpstan-doctrine`), `s
 - Images en WebP, à leur taille d'affichage (×1).
 - Polices Inter et Playfair Display hébergées localement.
 
+## Données de développement
+
+`docker compose exec -T php bin/console foundry:load-fixtures main` vide la base et la remplit avec les 9 produits, 7 utilisateurs et leurs commandes (`src/Story/AppStory.php`, factories dans `src/Factory/`). Mot de passe de tous les comptes : `password`.
+
+- `user@greengoodies.test` : accès API activé, panier de 3 lignes, 4 commandes.
+- `noapi@greengoodies.test` : accès API désactivé, sans panier, 1 commande.
+
 ## Qualité
 
 `composer qa` lance PHPCS, PHPStan et PHPUnit ; tout doit passer avant un commit et en CI.
