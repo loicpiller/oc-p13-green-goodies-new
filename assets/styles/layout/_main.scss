@@ -1,6 +1,7 @@
 @use '../abstracts' as *;
 
 .main {
+    position: relative;
     flex: 1;
 
     &--sand {
