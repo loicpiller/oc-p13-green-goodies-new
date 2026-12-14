@@ -39,5 +39,6 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/panier, roles: ROLE_USER }
+        - { path: ^/mon-compte, roles: ROLE_USER }
+        - { path: ^/produits/, roles: ROLE_USER, methods: [POST] }
