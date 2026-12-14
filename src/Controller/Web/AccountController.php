@@ -11,8 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * Temporary: the page always acts as if a user is connected,
- * "?api=1" shows an enabled API access and "?empty=1" shows no orders.
+ * Temporary: "?api=1" shows an enabled API access and "?empty=1" shows no orders.
  */
 final class AccountController extends AbstractController
 {
@@ -22,7 +21,6 @@ final class AccountController extends AbstractController
         return $this->render('account/show.html.twig', [
             'orders' => $request->query->getBoolean('empty') ? [] : SampleData::orders(),
             'api_access_enabled' => $request->query->getBoolean('api'),
-            'connected' => true,
         ]);
     }
 

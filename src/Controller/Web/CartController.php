@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * Temporary: the pages always act as if a user is connected, and "?empty=1" shows the empty cart.
+ * Temporary: "?empty=1" shows the empty cart.
  */
 final class CartController extends AbstractController
 {
@@ -23,7 +23,6 @@ final class CartController extends AbstractController
         return $this->render('cart/show.html.twig', [
             'lines' => $lines,
             'total_cents' => SampleData::cartTotalCents($lines),
-            'connected' => true,
         ]);
     }
 

@@ -11,11 +11,12 @@
         <div class="auth__content">
             <h1 class="auth__title">Connexion</h1>
             {% if error %}
-                <p class="auth__alert" role="alert">Identifiants incorrects</p>
+                <p class="auth__alert" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
             {% endif %}
             <form class="auth__form" method="post" action="{{ path('app_login') }}">
                 {{ form.field('email', 'Adresse email', 'email', {value: last_email, autocomplete: 'email'}) }}
                 {{ form.field('password', 'Mot de passe', 'password', {autocomplete: 'current-password'}) }}
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
                 <button class="button" type="submit">Se connecter</button>
             </form>
             <a class="auth__link" href="{{ path('app_register') }}">Pas encore de compte ? S’inscrire</a>

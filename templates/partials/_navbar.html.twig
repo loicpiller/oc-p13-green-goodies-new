@@ -1,10 +1,9 @@
-{# "connected" is temporary: it will be replaced by the security user. #}
-{% if connected|default(false) %}
+{% if app.user %}
     {% set links = [
         {label: 'Nos produits', href: path('app_home') ~ '#produits'},
         {label: 'Mon panier', href: path('cart_show'), route: 'cart_show'},
         {label: 'Mon compte', href: path('account_show'), route: 'account_show'},
-        {label: 'Déconnexion', href: path('app_logout')},
+        {label: 'Déconnexion', href: logout_path()},
     ] %}
 {% else %}
     {% set links = [

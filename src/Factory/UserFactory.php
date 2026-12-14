@@ -26,13 +26,16 @@ final class UserFactory extends PersistentObjectFactory
     #[\Override]
     protected function defaults(): array
     {
+        $createdAt = \DateTimeImmutable::createFromMutable(self::faker()->dateTimeBetween('-1 year', '-1 month'));
+
         return [
             'email' => self::faker()->unique()->safeEmail(),
             'firstName' => self::faker()->firstName(),
             'lastName' => self::faker()->lastName(),
             'password' => 'password',
             'apiAccessEnabled' => false,
-            'createdAt' => \DateTimeImmutable::createFromMutable(self::faker()->dateTimeBetween('-1 year', '-1 month')),
+            'createdAt' => $createdAt,
+            'termsAcceptedAt' => $createdAt,
         ];
     }
 

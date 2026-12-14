@@ -4,8 +4,6 @@
 {% block title %}Inscription{% endblock %}
 
 {% block body %}
-    {% set values = values|default({}) %}
-    {% set errors = errors|default({}) %}
     <div class="auth">
         <div class="auth__media">
             <img class="auth__image" src="{{ asset('images/leaves.webp') }}" alt="" width="734" height="1104" loading="lazy">
@@ -13,13 +11,17 @@
         <div class="auth__content">
             <h1 class="auth__title">Inscription</h1>
             <p class="auth__hint">Tous les champs sont obligatoires.</p>
+            {% for error in registration_form.vars.errors %}
+                <p class="auth__alert" role="alert">{{ error.message }}</p>
+            {% endfor %}
             <form class="auth__form" method="post" action="{{ path('app_register') }}">
-                {{ form.field('last_name', 'Nom', 'text', {value: values.last_name ?? '', autocomplete: 'family-name', error: errors.last_name ?? null}) }}
-                {{ form.field('first_name', 'Prénom', 'text', {value: values.first_name ?? '', autocomplete: 'given-name', error: errors.first_name ?? null}) }}
-                {{ form.field('email', 'Adresse email', 'email', {value: values.email ?? '', autocomplete: 'email', error: errors.email ?? null}) }}
-                {{ form.field('password', 'Mot de passe', 'password', {autocomplete: 'new-password', error: errors.password ?? null}) }}
-                {{ form.field('password_confirmation', 'Confirmation mot de passe', 'password', {autocomplete: 'new-password', error: errors.password_confirmation ?? null}) }}
-                {{ form.checkbox('terms', 'J’accepte les CGU de GreenGoodies', {error: errors.terms ?? null}) }}
+                {{ form.form_field(registration_form.lastName, 'Nom', 'text', {autocomplete: 'family-name'}) }}
+                {{ form.form_field(registration_form.firstName, 'Prénom', 'text', {autocomplete: 'given-name'}) }}
+                {{ form.form_field(registration_form.email, 'Adresse email', 'email', {autocomplete: 'email'}) }}
+                {{ form.form_field(registration_form.plainPassword.first, 'Mot de passe', 'password', {autocomplete: 'new-password'}) }}
+                {{ form.form_field(registration_form.plainPassword.second, 'Confirmation mot de passe', 'password', {autocomplete: 'new-password'}) }}
+                {{ form.form_checkbox(registration_form.agreeTerms, 'J’accepte les CGU de GreenGoodies') }}
+                {{ form_rest(registration_form) }}
                 <button class="button" type="submit">S’inscrire</button>
             </form>
             <a class="auth__link" href="{{ path('app_login') }}">Déjà un compte ? Se connecter</a>

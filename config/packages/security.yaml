@@ -10,7 +10,6 @@ security:
         app_user_provider:
             entity:
                 class: App\Entity\User
-                property: email
 
     firewalls:
         dev:
@@ -24,11 +23,22 @@ security:
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                username_parameter: email
+                password_parameter: password
+                enable_csrf: true
+            login_throttling: null
+            logout:
+                path: app_logout
+                enable_csrf: true
 
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/panier, roles: ROLE_USER }
+        - { path: ^/mon-compte, roles: ROLE_USER }
+        - { path: ^/produits/, roles: ROLE_USER, methods: [POST] }

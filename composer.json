@@ -17,11 +17,14 @@
         "symfony/console": "8.2.*",
         "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2",
+        "symfony/form": "8.2.*",
         "symfony/framework-bundle": "8.2.*",
+        "symfony/rate-limiter": "8.2.*",
         "symfony/runtime": "8.2.*",
         "symfony/security-bundle": "8.2.*",
         "symfony/translation": "8.2.*",
         "symfony/twig-bundle": "8.2.*",
+        "symfony/validator": "8.2.*",
         "symfony/yaml": "8.2.*",
         "symfonycasts/sass-bundle": "^0.10.0"
     },
@@ -60,6 +63,7 @@
     "replace": {
         "symfony/polyfill-ctype": "*",
         "symfony/polyfill-iconv": "*",
+        "symfony/polyfill-intl-icu": "*",
         "symfony/polyfill-php72": "*",
         "symfony/polyfill-php73": "*",
         "symfony/polyfill-php74": "*",
