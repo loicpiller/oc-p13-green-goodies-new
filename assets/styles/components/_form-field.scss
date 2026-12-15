@@ -1,0 +1,40 @@
+@use '../abstracts' as *;
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+
+    &__label {
+        color: $color-muted;
+    }
+
+    &__input {
+        width: 100%;
+        max-width: $control-max-width;
+        min-height: $control-height;
+        padding-inline: $space-5;
+        color: $color-text;
+        background-color: $color-cream;
+        border: $border-width solid $color-muted;
+        border-radius: 0;
+        @include transition(border-color);
+
+        &:hover {
+            border-color: $color-text;
+        }
+
+        &:focus-visible {
+            outline-offset: 0;
+        }
+
+        &[aria-invalid='true'] {
+            border-color: $color-error;
+        }
+    }
+
+    &__error {
+        font-size: $font-size-xs;
+        color: $color-error;
+    }
+}

@@ -1,0 +1,10 @@
+{% set flashes = app.flashes %}
+{% if flashes is not empty %}
+    <div class="flashes">
+        {% for type, messages in flashes %}
+            {% for message in messages %}
+                <p class="flashes__item flashes__item--{{ type }}" role="{{ type == 'error' ? 'alert' : 'status' }}">{{ message }}</p>
+            {% endfor %}
+        {% endfor %}
+    </div>
+{% endif %}

@@ -1,0 +1,52 @@
+{#
+ # Form controls with their label and an error slot.
+ # Options: id (defaults to the name), value, autocomplete, error, attr (extra input attributes).
+ #}
+{% macro field(name, label, type = 'text', options = {}) %}
+    {% set id = options.id ?? name %}
+    {% set error = options.error ?? null %}
+    <div class="form-field">
+        <label class="form-field__label" for="{{ id }}">{{ label }}</label>
+        <input class="form-field__input" type="{{ type }}" id="{{ id }}" name="{{ name }}"
+            {%- if options.value is defined %} value="{{ options.value }}"{% endif %}
+            {%- if options.autocomplete is defined %} autocomplete="{{ options.autocomplete }}"{% endif %}
+            {%- for attribute, value in options.attr ?? {} %} {{ attribute }}="{{ value }}"{% endfor %}
+            {%- if error %} aria-invalid="true" aria-describedby="{{ id }}-error"{% endif %} required>
+        {% if error %}
+            <p class="form-field__error" id="{{ id }}-error">{{ error }}</p>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% macro checkbox(name, label, options = {}) %}
+    {% set id = options.id ?? name %}
+    {% set error = options.error ?? null %}
+    <div class="checkbox">
+        <label class="checkbox__label" for="{{ id }}">
+            <input class="checkbox__input" type="checkbox" id="{{ id }}" name="{{ name }}" value="1"
+                {%- if options.checked ?? false %} checked{% endif %}
+                {%- if error %} aria-invalid="true" aria-describedby="{{ id }}-error"{% endif %} required>
+            {{ label }}
+        </label>
+        {% if error %}
+            <p class="checkbox__error" id="{{ id }}-error">{{ error }}</p>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% macro form_field(field, label, type = 'text', options = {}) %}
+    {% do field.setRendered %}
+    {{ _self.field(field.vars.full_name, label, type, options|merge({
+        id: field.vars.id,
+        error: (field.vars.errors|first).message ?? null,
+    })|merge(field.vars.value is empty ? {} : {value: field.vars.value})) }}
+{% endmacro %}
+
+{% macro form_checkbox(field, label) %}
+    {% do field.setRendered %}
+    {{ _self.checkbox(field.vars.full_name, label, {
+        id: field.vars.id,
+        checked: field.vars.checked,
+        error: (field.vars.errors|first).message ?? null,
+    }) }}
+{% endmacro %}

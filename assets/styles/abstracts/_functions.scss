@@ -1,0 +1,8 @@
+@use 'sass:math';
+
+$-root-font-size: 16;
+
+/// Converts a pixel value from the design into rem.
+@function rem($pixels) {
+    @return math.div($pixels, $-root-font-size) * 1rem;
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}{% endblock %} | GreenGoodies</title>
+        <meta name="description" content="{% block description %}GreenGoodies, boutique en ligne de produits bio, éthiques et durables.{% endblock %}">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Crect width='19' height='19' rx='3' fill='%23497555'/%3E%3Ctext x='9.5' y='14' font-family='serif' font-size='12' text-anchor='middle' fill='%23fff'%3EG%3C/text%3E%3C/svg%3E">
+        <link rel="preload" href="{{ asset('fonts/inter-variable-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="{{ asset('styles/app.scss') }}">
+    </head>
+    <body>
+        <a class="skip-link" href="#content">Aller au contenu</a>
+        {{ include('partials/_navbar.html.twig') }}
+        <main id="content" class="main{% block main_modifier %}{% endblock %}">
+            {{ include('partials/_flashes.html.twig') }}
+            {% block body %}{% endblock %}
+        </main>
+        {{ include('partials/_footer.html.twig') }}
+    </body>
+</html>

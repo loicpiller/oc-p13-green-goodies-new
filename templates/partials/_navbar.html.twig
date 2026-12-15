@@ -1,0 +1,35 @@
+{% if app.user %}
+    {% set links = [
+        {label: 'Nos produits', href: path('app_home') ~ '#produits'},
+        {label: 'Mon panier', href: path('cart_show'), route: 'cart_show'},
+        {label: 'Mon compte', href: path('account_show'), route: 'account_show'},
+        {label: 'Déconnexion', href: logout_path()},
+    ] %}
+{% else %}
+    {% set links = [
+        {label: 'Connexion', href: path('app_login'), route: 'app_login'},
+        {label: 'Inscription', href: path('app_register'), route: 'app_register'},
+    ] %}
+{% endif %}
+<header class="navbar">
+    <div class="navbar__inner">
+        <a class="brand" href="{{ path('app_home') }}">
+            <span class="brand__mark" aria-hidden="true">G</span>
+            <span>Green Goodies</span>
+        </a>
+        <input class="navbar__toggle" type="checkbox" id="navbar-toggle" aria-controls="navbar-nav">
+        <label class="navbar__burger" for="navbar-toggle">
+            <span class="navbar__burger-icon" aria-hidden="true"></span>
+            <span class="navbar__burger-label">Menu</span>
+        </label>
+        <nav class="navbar__nav" id="navbar-nav" aria-label="Navigation principale">
+            <ul class="navbar__menu">
+                {% for link in links %}
+                    <li>
+                        <a class="navbar__link" href="{{ link.href }}" data-label="{{ link.label }}"{% if link.route is defined and link.route == app.current_route %} aria-current="page"{% endif %}>{{ link.label }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
+</header>

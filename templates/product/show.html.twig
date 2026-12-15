@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+{% import 'partials/_form.html.twig' as form %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block description %}{{ product.shortDescription }}{% endblock %}
+
+{% block body %}
+    <article class="product">
+        <div class="product__media">
+            <img class="product__image" src="{{ asset('images/products/' ~ product.picture ~ '-large.webp') }}" alt="{{ product.name }}" width="734" height="686" fetchpriority="high">
+        </div>
+        <div class="product__info">
+            <h1 class="product__name">{{ product.name }}</h1>
+            <p class="product__price">{{ product.priceCents|price }}</p>
+            <h2 class="product__label">Description</h2>
+            <div class="product__description">
+                {% for paragraph in product.fullDescription|split("\n\n") %}
+                    <p>{{ paragraph }}</p>
+                {% endfor %}
+            </div>
+            {% if app.user %}
+                <form class="product__form" method="post" action="{{ path('product_show', {id: product.id}) }}">
+                    {{ form.form_field(quantity_form.quantity, 'Quantité', 'number', {
+                        value: cart_quantity ?: 1,
+                        attr: {min: 0, step: 1, inputmode: 'numeric'},
+                    }) }}
+                    {{ form_rest(quantity_form) }}
+                    <button class="button" type="submit">{{ cart_quantity > 0 ? 'Mettre à jour' : 'Ajouter au panier' }}</button>
+                </form>
+            {% else %}
+                <div class="product__form">
+                    <a class="button" href="{{ path('app_login') }}">Se connecter pour commander</a>
+                </div>
+            {% endif %}
+        </div>
+    </article>
+{% endblock %}

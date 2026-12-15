@@ -1,0 +1,159 @@
+@use '../abstracts' as *;
+
+$-burger-width: rem(22);
+$-burger-line: 2px;
+$-burger-gap: rem(6);
+$-link-gap: rem(53);
+
+// Mobile menu without JavaScript: a visually hidden checkbox, toggled by its label, shows the menu.
+.navbar {
+    background-color: $color-cream;
+    border-bottom: $border-width solid $color-line;
+
+    &__inner {
+        @include container;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        align-items: center;
+        justify-content: space-between;
+        // The bar height comes from the padding around the burger, so the first row
+        // keeps its position when the menu opens and adds a second row.
+        padding-block: ($bar-height - $space-7) * 0.5;
+        padding-inline: $gutter;
+
+        @include from($breakpoint-md) {
+            align-content: normal;
+            min-height: $bar-height;
+            padding-block: 0;
+        }
+
+        @include from($breakpoint-xl) {
+            padding-inline: $gutter-wide;
+        }
+    }
+
+    &__toggle {
+        @include visually-hidden;
+
+        @include from($breakpoint-md) {
+            display: none;
+        }
+    }
+
+    &__burger {
+        display: grid;
+        place-items: center;
+        width: $space-7;
+        height: $space-7;
+        cursor: pointer;
+
+        @include from($breakpoint-md) {
+            display: none;
+        }
+    }
+
+    &__toggle:focus-visible + &__burger {
+        @include focus-ring;
+    }
+
+    &__burger-icon,
+    &__burger-icon::before,
+    &__burger-icon::after {
+        display: block;
+        width: $-burger-width;
+        height: $-burger-line;
+        background-color: $color-text;
+        @include transition(transform, background-color);
+    }
+
+    &__burger-icon {
+        position: relative;
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+        }
+
+        &::before {
+            top: -$-burger-gap;
+        }
+
+        &::after {
+            top: $-burger-gap;
+        }
+    }
+
+    &__toggle:checked + &__burger &__burger-icon {
+        background-color: transparent;
+
+        &::before {
+            transform: translateY($-burger-gap) rotate(45deg);
+        }
+
+        &::after {
+            transform: translateY(-$-burger-gap) rotate(-45deg);
+        }
+    }
+
+    &__burger-label {
+        @include visually-hidden;
+    }
+
+    &__nav {
+        display: none;
+        flex-basis: 100%;
+        padding-block: $space-2 $space-4;
+
+        @include from($breakpoint-md) {
+            display: block;
+            flex-basis: auto;
+            padding-block: 0;
+        }
+    }
+
+    &__toggle:checked ~ &__nav {
+        display: block;
+    }
+
+    &__menu {
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+
+        @include from($breakpoint-md) {
+            flex-direction: row;
+            gap: $space-7;
+        }
+
+        @include from($breakpoint-lg) {
+            gap: $-link-gap;
+        }
+    }
+
+    &__link {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding-block: $space-2;
+        font-size: $font-size-sm;
+        @include transition(color);
+
+        // Reserves the width of the medium weight, so the hover state does not move the other links.
+        &::after {
+            content: attr(data-label);
+            height: 0;
+            overflow: hidden;
+            font-weight: $font-weight-medium;
+            visibility: hidden;
+        }
+
+        &:hover,
+        &[aria-current='page'] {
+            font-weight: $font-weight-medium;
+            color: $color-muted;
+        }
+    }
+}

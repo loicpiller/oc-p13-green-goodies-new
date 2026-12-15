@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+// Overlays the top of `.main` so that a message does not push the page content down.
+.flashes {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: 1;
+
+    &__item {
+        padding: $space-3 $gutter;
+        border-left: $border-width-thick solid currentcolor;
+
+        @include from($breakpoint-xl) {
+            padding-inline: $gutter-wide;
+        }
+
+        &--success {
+            color: $color-green;
+            background-color: $color-sage;
+        }
+
+        &--error {
+            color: $color-error;
+            background-color: $color-error-background;
+        }
+    }
+}

@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Development-only APP_SECRET committed by convention (Symfony .env.dev)"
+paths = ['''(^|/)\.env\.dev$''']

@@ -1,0 +1,76 @@
+@use '../abstracts' as *;
+
+$-media-width: rem(734);
+
+.auth {
+    @include container;
+    display: flex;
+
+    &__media {
+        display: none;
+
+        @include from($breakpoint-lg) {
+            display: block;
+            flex: 0 1 $-media-width;
+        }
+    }
+
+    &__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: $space-5;
+        max-width: calc($control-max-width + 2 * $gutter);
+        margin-inline: auto;
+        padding: $space-9 $gutter;
+
+        @include from($breakpoint-lg) {
+            max-width: none;
+            margin-inline: 0;
+            padding: $space-9 $space-7 $space-9 $space-10;
+        }
+    }
+
+    &__title {
+        font-size: $font-size-xl;
+    }
+
+    &__hint {
+        font-size: $font-size-xs;
+        color: $color-muted;
+    }
+
+    &__alert {
+        max-width: $control-max-width;
+        padding: $space-3 $space-4;
+        color: $color-error;
+        background-color: $color-error-background;
+        border-left: $border-width-thick solid currentcolor;
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: $space-6;
+        margin-top: $space-4;
+    }
+
+    &__link {
+        max-width: $control-max-width;
+        text-align: center;
+        color: $color-muted;
+        text-decoration: underline;
+        text-underline-offset: $space-1;
+        @include transition(color);
+
+        &:hover {
+            color: $color-text;
+        }
+    }
+}

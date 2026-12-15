@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+    padding: $space-7 $space-5;
+    background-color: $color-cream;
+
+    @include from($breakpoint-md) {
+        padding: $space-8;
+    }
+
+    &__title {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-black;
+    }
+
+    &__text {
+        color: $color-muted;
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: $space-4;
+    }
+}
