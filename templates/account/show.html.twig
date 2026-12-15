@@ -39,6 +39,7 @@
             <section class="panel" aria-labelledby="api-title">
                 <h2 class="panel__title" id="api-title">Mon accès API</h2>
                 <form method="post" action="{{ path('account_api_toggle') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('account_api_toggle') }}">
                     <button class="button" type="submit">{{ api_access_enabled ? 'Désactiver mon accès API' : 'Activer mon accès API' }}</button>
                 </form>
             </section>
