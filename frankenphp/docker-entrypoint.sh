@@ -11,6 +11,11 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 	# Or about an error in project initialization
 	php bin/console -V
 
+	# The prod image cannot write to /app: its JWT keys must be provided.
+	if [ "$APP_ENV" != 'prod' ]; then
+		php bin/console lexik:jwt:generate-keypair --skip-if-exists
+	fi
+
 	if grep -q ^DATABASE_URL= .env; then
 		echo 'Waiting for database to be ready...'
 		ATTEMPTS_LEFT_TO_REACH_DATABASE=60
