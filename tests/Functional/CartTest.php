@@ -23,9 +23,20 @@ final class CartTest extends WebTestCase
     private const NEW_QUANTITY = 5;
 
     private const LINES = [
-        ['name' => 'Savon Bio', 'priceCents' => 1890, 'quantity' => 2],
-        ['name' => 'Gourde en bois', 'priceCents' => 450, 'quantity' => 3],
+        ['name' => 'Savon Bio', 'priceCents' => 1890, 'quantity' => 2, 'picture' => 'hygiene-kit'],
+        ['name' => 'Gourde en bois', 'priceCents' => 450, 'quantity' => 3, 'picture' => 'wooden-bottle'],
     ];
+
+    public function testProductPageAsksAnAnonymousUserToLogIn(): void
+    {
+        $client = static::createClient();
+        $product = ProductFactory::createOne();
+
+        $crawler = $client->request('GET', '/produits/'.$product->getId());
+
+        self::assertSelectorNotExists('form.product__form');
+        self::assertSame('/connexion', $crawler->selectLink('Se connecter pour commander')->attr('href'));
+    }
 
     public function testProductPageOffersToAddAProductThatIsNotInTheCart(): void
     {
@@ -130,7 +141,11 @@ final class CartTest extends WebTestCase
         foreach (self::LINES as $line) {
             CartItemFactory::createOne([
                 'cart' => $cart,
-                'product' => ProductFactory::createOne(['name' => $line['name'], 'priceCents' => $line['priceCents']]),
+                'product' => ProductFactory::createOne([
+                    'name' => $line['name'],
+                    'priceCents' => $line['priceCents'],
+                    'picture' => $line['picture'],
+                ]),
                 'quantity' => $line['quantity'],
             ]);
         }
@@ -147,6 +162,10 @@ final class CartTest extends WebTestCase
             $element = $crawler->filter('.cart-line')->reduce(
                 static fn (Crawler $element): bool => $line['name'] === $element->filter('.cart-line__name')->text(),
             );
+            self::assertMatchesRegularExpression(
+                '#images/products/'.preg_quote($line['picture'], '#').'-[A-Za-z0-9]+\.webp$#',
+                (string) $element->filter('.cart-line__image')->attr('src'),
+            );
             self::assertSame('Quantité : '.$line['quantity'], $element->filter('.cart-line__detail')->first()->text());
             self::assertStringContainsString(
                 'Prix unitaire : '.$this->expectedPrice($line['priceCents']),
@@ -155,6 +174,18 @@ final class CartTest extends WebTestCase
             self::assertStringContainsString($this->expectedPrice($lineTotalCents), $element->filter('.cart-line__total')->text());
         }
         self::assertSelectorTextContains('.cart__total-amount', $this->expectedPrice($totalCents));
+    }
+
+    public function testCartPageShowsOnlyTheLinesOfTheUser(): void
+    {
+        $client = static::createClient();
+        $product = $this->loginWithProductInCart($client);
+        CartItemFactory::createOne(['product' => ProductFactory::createOne(['name' => 'Panier d’un autre'])]);
+
+        $client->request('GET', '/panier');
+
+        self::assertSelectorCount(1, '.cart-line');
+        self::assertSelectorTextSame('.cart-line__name', (string) $product->getName());
     }
 
     public function testEmptyCartShowsAMessage(): void

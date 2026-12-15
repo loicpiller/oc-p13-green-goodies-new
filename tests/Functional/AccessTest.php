@@ -40,7 +40,15 @@ final class AccessTest extends WebTestCase
         $client = static::createClient();
         $product = ProductFactory::createOne();
 
-        foreach ([['GET', '/panier'], ['GET', '/mon-compte'], ['POST', '/produits/'.$product->getId()]] as [$method, $uri]) {
+        $requests = [
+            ['GET', '/panier'],
+            ['POST', '/panier/vider'],
+            ['POST', '/panier/valider'],
+            ['GET', '/mon-compte'],
+            ['POST', '/produits/'.$product->getId()],
+        ];
+
+        foreach ($requests as [$method, $uri]) {
             $client->request($method, $uri);
 
             self::assertResponseRedirects('/connexion', message: $method.' '.$uri);
