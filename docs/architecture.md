@@ -94,11 +94,11 @@ erDiagram
 ## Sécurité
 
 - **`main`** : `form_login` (email), `logout`, `login_throttling`, CSRF sur tous les POST. Inscription : validation Symfony puis connexion automatique.
-- **`api_login`** : `json_login` sur `/api/login`, corps `{"username","password"}` (`username` = email), stateless, jeton via LexikJWT (3600 s).
+- **`api_login`** : `json_login` sur `/api/login`, corps `{"username","password"}` (`username` = email), stateless, `login_throttling`, jeton via LexikJWT (3600 s).
 - **`api`** : authentificateur `jwt`, stateless.
 - **`ApiUserChecker`** sur les deux pare-feux API : refuse si `api_access_enabled` est faux, **après** la vérification du mot de passe. Appliqué aussi à chaque requête JWT : désactiver l'accès invalide les jetons déjà émis.
-- **`/api/login`** : 200 (jeton), 401 (identifiants incorrects), 403 (accès API désactivé, via `ApiLoginFailureHandler`). À couvrir par des tests dès le début.
-- Clés JWT dans `config/jwt/` (hors Git), passphrase dans `.env.local`.
+- **`/api/login`** : 200 (jeton), 401 (identifiants incorrects), 403 (accès API désactivé), 429 (trop de tentatives). `ApiAuthenticationFailureListener` produit le 403, aussi sur les requêtes JWT, et le 429. À couvrir par des tests dès le début.
+- Clés JWT dans `config/jwt/` (hors Git et hors image), générées au démarrage du conteneur hors prod. Passphrase par défaut dans `.env` pour le dev, les tests et la CI ; en prod, vraie passphrase dans `.env.local` ou une variable d'environnement, et clés fournies.
 
 ```mermaid
 sequenceDiagram
