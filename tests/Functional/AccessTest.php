@@ -45,6 +45,7 @@ final class AccessTest extends WebTestCase
             ['POST', '/panier/vider'],
             ['POST', '/panier/valider'],
             ['GET', '/mon-compte'],
+            ['POST', '/mon-compte/supprimer'],
             ['POST', '/produits/'.$product->getId()],
         ];
 
