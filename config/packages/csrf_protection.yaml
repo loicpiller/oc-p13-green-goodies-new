@@ -9,3 +9,4 @@ framework:
             - cart_clear
             - cart_validate
             - account_api_toggle
+            - account_delete

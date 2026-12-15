@@ -11,6 +11,7 @@
             <p class="panel__text">La suppression de votre compte est définitive : toutes vos commandes seront également supprimées.</p>
             <div class="panel__actions">
                 <form method="post" action="{{ path('account_delete') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('account_delete') }}">
                     <button class="button" type="submit">Supprimer définitivement mon compte</button>
                 </form>
                 <a class="button button--outline" href="{{ path('account_show') }}">Annuler</a>

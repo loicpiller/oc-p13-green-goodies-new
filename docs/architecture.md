@@ -1,6 +1,6 @@
 # GreenGoodies - Architecture
 
-Un seul projet Symfony : pages Twig + API JSON. Contrôleurs minces, logique dans des services (`CartManager`, `OrderPlacer`, `AccountDeleter`). L'API n'expose jamais les entités, elle passe par un DTO `ProductResource`. Code et commentaires en anglais, interface en français.
+Un seul projet Symfony : pages Twig + API JSON. Contrôleurs minces, logique dans des services (`CartManager`, `OrderPlacer`). L'API n'expose jamais les entités, elle passe par un DTO `ProductResource`. Code et commentaires en anglais, interface en français.
 
 ```mermaid
 flowchart LR
