@@ -5,25 +5,21 @@ declare(strict_types=1);
 namespace App\Controller\Web;
 
 use App\Entity\User;
-use App\Placeholder\SampleData;
+use App\Repository\OrderRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
 
-/**
- * Temporary: "?empty=1" shows no orders.
- */
 final class AccountController extends AbstractController
 {
     #[Route('/mon-compte', name: 'account_show', methods: ['GET'])]
-    public function show(Request $request, #[CurrentUser] User $user): Response
+    public function show(#[CurrentUser] User $user, OrderRepository $orderRepository): Response
     {
         return $this->render('account/show.html.twig', [
-            'orders' => $request->query->getBoolean('empty') ? [] : SampleData::orders(),
+            'orders' => $orderRepository->findBy(['user' => $user], ['validatedAt' => 'DESC']),
             'api_access_enabled' => $user->isApiAccessEnabled(),
         ]);
     }
