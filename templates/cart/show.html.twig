@@ -36,6 +36,7 @@
                     <p class="cart__shipping">Frais de livraison : Offert</p>
                 </div>
                 <form class="cart__validate" method="post" action="{{ path('cart_validate') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('cart_validate') }}">
                     <button class="button" type="submit">Valider la commande</button>
                 </form>
             </div>

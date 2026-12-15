@@ -6,6 +6,7 @@ namespace App\Controller\Web;
 
 use App\Entity\User;
 use App\Service\CartManager;
+use App\Service\OrderPlacer;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -40,8 +41,13 @@ final class CartController extends AbstractController
     }
 
     #[Route('/panier/valider', name: 'cart_validate', methods: ['POST'])]
-    public function validate(): Response
+    #[IsCsrfTokenValid('cart_validate')]
+    public function validate(#[CurrentUser] User $user, OrderPlacer $orderPlacer): Response
     {
+        if (null === $orderPlacer->place($user)) {
+            return $this->redirectToRoute('cart_show');
+        }
+
         $this->addFlash('success', 'Votre commande a bien été validée.');
 
         return $this->redirectToRoute('account_show');
