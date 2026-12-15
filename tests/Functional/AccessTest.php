@@ -59,7 +59,8 @@ final class AccessTest extends WebTestCase
         $client->request('GET', '/mon-compte');
         self::assertResponseIsSuccessful();
 
-        $client->request('POST', '/produits/'.$product->getId(), ['quantity' => 2]);
+        $client->request('GET', '/produits/'.$product->getId());
+        $client->submitForm('Ajouter au panier', ['cart_quantity[quantity]' => '2']);
         self::assertResponseRedirects('/produits/'.$product->getId());
     }
 }

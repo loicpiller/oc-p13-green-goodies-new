@@ -6,3 +6,5 @@ framework:
             - authenticate
             - logout
             - switch_user
+            - cart_clear
+            - cart_validate

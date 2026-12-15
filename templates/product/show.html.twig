@@ -21,10 +21,11 @@
             </div>
             {% if app.user %}
                 <form class="product__form" method="post" action="{{ path('product_show', {id: product.id}) }}">
-                    {{ form.field('quantity', 'Quantité', 'number', {
+                    {{ form.form_field(quantity_form.quantity, 'Quantité', 'number', {
                         value: cart_quantity ?: 1,
                         attr: {min: 0, step: 1, inputmode: 'numeric'},
                     }) }}
+                    {{ form_rest(quantity_form) }}
                     <button class="button" type="submit">{{ cart_quantity > 0 ? 'Mettre à jour' : 'Ajouter au panier' }}</button>
                 </form>
             {% else %}
