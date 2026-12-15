@@ -15,6 +15,7 @@
         {% else %}
             <div class="cart">
                 <form class="cart__clear" method="post" action="{{ path('cart_clear') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('cart_clear') }}">
                     <button class="button button--text" type="submit">x Vider le panier</button>
                 </form>
                 <ul class="cart__lines">

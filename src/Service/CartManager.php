@@ -40,6 +40,12 @@ final class CartManager
         $this->entityManager->flush();
     }
 
+    public function clear(User $user): void
+    {
+        $user->getCart()?->getItems()->clear();
+        $this->entityManager->flush();
+    }
+
     private function findItem(User $user, Product $product): ?CartItem
     {
         foreach ($user->getCart()?->getItems() ?? [] as $item) {
