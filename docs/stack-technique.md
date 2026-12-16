@@ -9,9 +9,9 @@
 
 ## Dépendances
 
-Applicatives : `symfony/orm-pack` (Doctrine), `security-bundle`, `form`, `validator`, `twig-bundle`, `asset-mapper`, `symfonycasts/sass-bundle`, `translation`, `serializer`, `rate-limiter`, `lexik/jwt-authentication-bundle`.
+Applicatives : `doctrine/orm`, `doctrine/doctrine-bundle`, `doctrine/doctrine-migrations-bundle`, `security-bundle`, `form`, `validator`, `twig-bundle`, `asset-mapper`, `symfonycasts/sass-bundle`, `translation`, `rate-limiter`, `lexik/jwt-authentication-bundle`.
 
-Développement : `phpstan/phpstan` (+ `phpstan-symfony`, `phpstan-doctrine`), `squizlabs/php_codesniffer` (+ `escapestudios/symfony2-coding-standard`), `phpunit/phpunit`, `symfony/browser-kit`, `symfony/css-selector`, `zenstruck/foundry`, `dama/doctrine-test-bundle`, `doctrine/doctrine-fixtures-bundle`, `symfony/maker-bundle`.
+Développement : `phpstan/phpstan` (+ `phpstan-symfony`, `phpstan-doctrine`), `squizlabs/php_codesniffer` (+ `escapestudios/symfony2-coding-standard`), `phpunit/phpunit`, `symfony/browser-kit`, `symfony/css-selector`, `zenstruck/foundry`, `dama/doctrine-test-bundle`, `symfony/maker-bundle`.
 
 ## Front
 
